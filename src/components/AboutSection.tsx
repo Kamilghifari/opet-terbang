@@ -1,91 +1,146 @@
-import { motion } from 'framer-motion';
-import { Code2, Video, Coffee, Rocket } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Calendar, Heart, GraduationCap, MapPin, Quote, Sparkles } from 'lucide-react';
 
-export default function AboutSection() {
-  const stats = [
-    { icon: Code2, value: '50+', label: 'Projects Selesai' },
-    { icon: Video, value: '100+', label: 'Video Konten' },
-    { icon: Coffee, value: '1000+', label: 'Cangkir Kopi' },
-    { icon: Rocket, value: '5+', label: 'Tahun Pengalaman' },
-  ];
+const bioData = [
+  {
+    id: 1,
+    icon: <Calendar className="w-8 h-8 text-primary" />,
+    title: "Tanggal Lahir",
+    content: "Saya lahir pada tanggal 20 Maret 2010 di Kota Banda Aceh. Tanggal ini menjadi awal dari setiap mimpi saya.",
+    tag: "Birth Date"
+  },
+  {
+    id: 2,
+    icon: <GraduationCap className="w-8 h-8 text-primary" />,
+    title: "Pendidikan",
+    content: "Siswa MAN 1 Banda Aceh, kelas X-4. Berusaha belajar giat demi masa depan dan membahagiakan orang tua.",
+    tag: "Education"
+  },
+  {
+    id: 3,
+    icon: <Heart className="w-8 h-8 text-primary" />,
+    title: "Hobi",
+    content: "Bermain sepak bola bersama teman-teman adalah cara terbaik saya untuk tetap aktif dan bahagia.",
+    tag: "Personal"
+  },
+  {
+    id: 4,
+    icon: <MapPin className="w-8 h-8 text-primary" />,
+    title: "Lokasi",
+    content: "Tinggal dan tumbuh besar di kehangatan kota Banda Aceh yang penuh dengan sejarah.",
+    tag: "Location"
+  }
+];
+
+export default function BiographySection() {
+  const [cards, setCards] = useState(bioData);
+
+  const moveToEnd = (fromIndex) => {
+    const newCards = [...cards];
+    const item = newCards.splice(fromIndex, 1)[0];
+    newCards.push(item);
+    setCards(newCards);
+  };
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-muted/30">
+    <section className="py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-primary font-medium mb-2 block">Tentang Saya</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-            Biografi
-          </h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          <motion.div
+        {/* Grid Container: Motivasi Kiri, Kartu Kanan */}
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-24 max-w-6xl mx-auto">
+          
+          {/* SISI KIRI: MOTIVASI */}
+          <motion.div 
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
+            className="flex-1 text-center lg:text-left order-2 lg:order-1"
           >
-            <div className="relative">
-              <div className="aspect-square rounded-2xl overflow-hidden glass shadow-card">
-                <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <span className="text-8xl">👨‍💻</span>
-                </div>
-              </div>
-              <div className="absolute -bottom-6 -right-6 p-4 glass rounded-xl shadow-card">
-                <p className="font-display font-bold text-2xl text-gradient">5+ Tahun</p>
-                <p className="text-sm text-muted-foreground">Pengalaman</p>
-              </div>
+            <div className="flex items-center justify-center lg:justify-start gap-2 mb-6">
+              <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+              <span className="text-primary font-bold text-sm tracking-[0.3em] uppercase">
+                My Motivation
+              </span>
             </div>
+            
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 leading-tight">
+              "Pendidikan adalah tiket <span className="text-gradient">masa depan</span>, keringat hari ini adalah senyuman orang tua nanti."
+            </h2>
+            
+            <p className="text-muted-foreground text-lg mb-8 max-w-lg leading-relaxed italic border-l-4 border-primary/20 pl-4 lg:ml-0 mx-auto lg:mx-0">
+              Setiap baris kode yang saya tulis dan setiap pelajaran yang saya serap di MAN 1 Banda Aceh adalah langkah kecil menuju mimpi besar saya.
+            </p>
+
+            <button 
+              onClick={() => moveToEnd(0)}
+              className="px-8 py-4 rounded-full glass hover:bg-primary hover:text-white transition-all text-xs font-bold uppercase tracking-widest shadow-glow"
+            >
+              Jelajahi Kartu Biografi
+            </button>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <h3 className="font-display text-2xl md:text-3xl font-bold">
-              Passionate Developer &amp; Creator
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Saya adalah seorang Fullstack Web Developer dengan passion yang kuat dalam menciptakan 
-              solusi digital yang inovatif. Dengan pengalaman lebih dari 5 tahun, saya telah 
-              membantu berbagai klien dan perusahaan dalam mewujudkan ide-ide mereka menjadi 
-              aplikasi web yang powerful dan user-friendly.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Selain coding, saya juga aktif sebagai Content Creator, berbagi pengetahuan 
-              tentang pemrograman dan teknologi melalui berbagai platform. Saya percaya bahwa 
-              berbagi ilmu adalah cara terbaik untuk terus belajar dan berkembang.
-            </p>
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="p-4 glass rounded-xl text-center hover:shadow-card-hover transition-shadow"
-                >
-                  <stat.icon className="h-6 w-6 text-primary mx-auto mb-2" />
-                  <p className="font-display text-2xl font-bold">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          {/* SISI KANAN: TUMPUKAN KARTU */}
+          <div className="flex-1 relative w-[300px] h-[400px] md:w-[380px] md:h-[460px] order-1 lg:order-2">
+            <AnimatePresence>
+              {cards.map((card, index) => {
+                const isFirst = index === 0;
+                return (
+                  <motion.div
+                    key={card.id}
+                    animate={{
+                      scale: 1 - index * 0.06,
+                      y: index * -15,
+                      x: index * 10, // Sedikit geser ke kanan untuk efek 3D
+                      zIndex: bioData.length - index,
+                      opacity: 1 - index * 0.25,
+                    }}
+                    drag={isFirst ? "x" : false}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    onDragEnd={(_, info) => {
+                      if (Math.abs(info.offset.x) > 100) moveToEnd(index);
+                    }}
+                    whileDrag={{ scale: 1.05 }}
+                    className="absolute inset-0 rounded-[35px] glass p-8 md:p-10 border border-white/10 shadow-glow flex flex-col items-center justify-center text-center bg-card/90 backdrop-blur-3xl"
+                    style={{ cursor: isFirst ? 'grab' : 'auto' }}
+                  >
+                    <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 border border-primary/20">
+                      {card.icon}
+                    </div>
+
+                    <span className="text-primary font-bold tracking-widest uppercase text-[10px] mb-2 block">
+                      {card.tag}
+                    </span>
+
+                    <h3 className="text-2xl font-bold mb-4 font-display">
+                      {card.title}
+                    </h3>
+
+                    <p className="text-muted-foreground leading-relaxed italic text-sm md:text-base">
+                      "{card.content}"
+                    </p>
+
+                    {isFirst && (
+                      <motion.div 
+                        animate={{ x: [0, 5, 0] }}
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                        className="absolute bottom-6 text-[10px] text-primary/50 font-bold uppercase tracking-widest"
+                      >
+                        ← Geser ke samping →
+                      </motion.div>
+                    )}
+                    <Quote className="absolute top-6 left-8 w-12 h-12 text-primary/5 -z-10" />
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+
         </div>
       </div>
+
+      {/* Dekorasi Cahaya Latar */}
+      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-accent/10 rounded-full blur-[120px] -z-10" />
     </section>
   );
 }
